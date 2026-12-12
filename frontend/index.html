@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Overview | Pennywise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Pennywise home"><span class="brand-mark">p</span><span>Pennywise</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"><span class="nav-icon"><i data-lucide="layout-dashboard"></i></span> Overview</a>
+        <a class="nav-item" href="#transactions"><span class="nav-icon"><i data-lucide="arrow-left-right"></i></span> Transactions</a>
+        <a class="nav-item" href="#categories"><span class="nav-icon"><i data-lucide="chart-pie"></i></span> Categories</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="upgrade-card"><span class="upgrade-icon"><i data-lucide="sparkles"></i></span><strong>Make your money<br>work smarter.</strong><p>Get a clearer picture of your finances.</p><button class="text-button" type="button">Explore insights <span><i data-lucide="arrow-right"></i></span></button></div><div class="profile"><div class="avatar">JD</div><div><strong>Jamie Davis</strong><span>Personal account</span></div><button class="more-button" aria-label="Profile options"><i data-lucide="ellipsis"></i></button></div></div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar"><button class="menu-button" id="menuButton" aria-label="Open navigation"><i data-lucide="menu"></i></button><div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-button" aria-label="Notifications"><i data-lucide="bell"></i><span class="notification-dot"></span></button><div class="top-avatar">JD</div></div></header>
+      <div class="page-wrap">
+        <section class="welcome-row"><div><p class="eyebrow">YOUR FINANCES AT A GLANCE</p><h1>Good morning, Jamie <span class="welcome-sparkle"><i data-lucide="sparkles"></i></span></h1><p class="welcome-sub">Here's what's happening with your money.</p></div><button class="primary-button" id="openModal"><span><i data-lucide="plus"></i></span> Add transaction</button></section>
+        <section class="stats-grid" aria-label="Account summary">
+          <article class="stat-card balance-card"><div class="stat-heading"><span>Total balance</span><span class="stat-icon balance-icon"><i data-lucide="wallet"></i></span></div><div class="stat-value" id="balanceValue">$0.00</div><div class="stat-foot"><span class="trend-pill"><i data-lucide="arrow-up-right"></i> <span id="balanceTrend">On track</span></span><span class="muted">across all accounts</span></div><div class="balance-decoration"></div></article>
+          <article class="stat-card"><div class="stat-heading"><span>Total income</span><span class="stat-icon income-icon"><i data-lucide="trending-up"></i></span></div><div class="stat-value" id="incomeValue">$0.00</div><div class="stat-foot"><span class="trend-text">This month</span><span class="muted">money in</span></div></article>
+          <article class="stat-card"><div class="stat-heading"><span>Total expenses</span><span class="stat-icon expense-icon"><i data-lucide="trending-down"></i></span></div><div class="stat-value" id="expenseValue">$0.00</div><div class="stat-foot"><span class="trend-text">This month</span><span class="muted">money out</span></div></article>
+        </section>
+        <section class="content-grid">
+          <article class="panel overview-panel"><div class="panel-heading"><div><h2>Expense overview</h2><p>Track your spending over time</p></div><label class="select-wrap"><span class="sr-only">Chart time period</span><select id="chartPeriod"><option value="week">This week</option><option value="month" selected>This month</option><option value="year">This year</option></select></label></div><div class="chart-summary"><strong id="chartTotal">$0</strong><span class="chart-caption">total spent</span></div><div class="chart-container"><canvas id="expenseChart" aria-label="Expense overview chart"></canvas></div><div class="chart-legend"><span><i class="legend-dot violet"></i> Expenses</span><span><i class="legend-dot gray"></i> Income</span></div></article>
+          <article class="panel categories-panel" id="categories"><div class="panel-heading"><div><h2>Top categories</h2><p>Where your money goes</p></div><a class="small-link" href="#transactions">See all <span><i data-lucide="arrow-right"></i></span></a></div><div id="categoryList" class="category-list"></div></article>
+        </section>
+        <section class="panel transactions-panel" id="transactions"><div class="panel-heading transactions-heading"><div><h2>Recent transactions</h2><p>Your latest money activity</p></div><button class="filter-button" id="filterButton"><i data-lucide="list-filter"></i> <span>All transactions</span></button></div><div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th></tr></thead><tbody id="transactionRows"></tbody></table></div><div class="empty-state" id="emptyState" hidden>No transactions yet. Add your first one to get started.</div></section>
+        <footer>Made for a little more peace of mind <span><i data-lucide="sparkles"></i></span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-heading"><div><p class="eyebrow">YOUR MONEY, YOUR WAY</p><h2 id="modalTitle">Add transaction</h2></div><button class="close-button" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button></div><form id="transactionForm"><div class="type-toggle"><label><input type="radio" name="type" value="expense" checked><span>Expense</span></label><label><input type="radio" name="type" value="income"><span>Income</span></label></div><label class="form-label">Description<input name="description" required maxlength="50" placeholder="e.g. Weekly groceries"></label><div class="form-row"><label class="form-label">Amount<div class="amount-input"><span>$</span><input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div></label><label class="form-label">Category<select name="category" id="categorySelect" required></select></label></div><label class="form-label">Date<input name="date" type="date" required></label><div class="form-actions"><button class="secondary-button" type="button" id="cancelModal">Cancel</button><button class="primary-button" type="submit">Save transaction</button></div></form></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
