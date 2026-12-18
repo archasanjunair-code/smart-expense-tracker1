@@ -14,3 +14,14 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 @media(max-width:390px){.category-row{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}.category-name-line{font-size:9px}.category-total{min-width:28px}}
 
 .primary-button span svg{width:16px;height:16px}
+
+.menu-button{display:none}
+.api-status{margin:-7px 0 15px;padding:10px 13px;border-radius:8px;background:#f0edff;color:#6249d5;font-size:11px}
+.api-status.is-error{background:#fff0ed;color:#a7464f}
+.api-loading .stats-grid,.api-loading .content-grid,.api-loading .transactions-panel{opacity:.65}
+.retry-button{border:0;background:transparent;color:inherit;text-decoration:underline;font:700 11px 'DM Sans';cursor:pointer;margin-left:6px}
+.row-actions{white-space:nowrap}
+.row-actions button{border:0;background:transparent;color:#88889a;padding:5px;cursor:pointer}
+.row-actions button:hover{color:var(--violet)}
+.row-actions svg{width:14px;height:14px;vertical-align:middle}
+@media(min-width:761px){.menu-button{display:none!important}}
